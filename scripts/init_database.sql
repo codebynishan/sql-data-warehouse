@@ -16,16 +16,9 @@ Silver: Stores cleaned and standardized data.
 Gold: Stores curated, analytics-ready data.
 */
 
-\set ON_ERROR_STOP on
+CREATE DATABASE DataWarehouse;
 
-SELECT 'CREATE DATABASE DataWarehouse'
-WHERE NOT EXISTS (
-    SELECT FROM pg_database
-    WHERE datname = 'DataWarehouse'
-)
-\gexec
-
-\connect DataWarehouse
+-- open the database query tools and create schemas
 
 CREATE SCHEMA IF NOT EXISTS bronze;
 CREATE SCHEMA IF NOT EXISTS silver;
