@@ -33,7 +33,7 @@ See [dashboard documentation](docs/dashboard.md) for the connection steps and qu
 
 ## Architecture
 
-![Data architecture: CRM and ERP CSV files through Bronze, Silver and Gold layers to BI tools](docs/images/data-architecture.png)
+![Data architecture: CRM and ERP CSV files through Bronze, Silver and Gold layers to BI tools](docs/image/data-architecture.png)
 
 In this repository the BI tool used is Tableau; there is no Power BI report.
 
