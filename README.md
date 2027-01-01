@@ -11,7 +11,7 @@ A hands-on data engineering project that organises CRM and ERP CSV extracts into
 
 [Repository](https://github.com/codebynishan/sql-data-warehouse)
 
-**Contents:** [Overview](#overview) · [Dashboard](#dashboard) · [Architecture](#architecture) · [Data model](#data-model) · [Status](#project-status) · [Repository](#repository-structure) · [Quick start](#quick-start) · [SQL highlights](#sql-highlights) · [Skills](#skills-demonstrated) · [Roadmap](#future-improvements) · [Docs](#documentation)
+**Contents:** [Overview](#overview)  · [Architecture](#architecture) · [Data model](#data-model) · [Status](#project-status) · [Repository](#repository-structure) · [Quick start](#quick-start) · [SQL highlights](#sql-highlights) · [Skills](#skills-demonstrated) · [Roadmap](#future-improvements) · [Docs](#documentation)
 
 ## Overview
 
@@ -22,20 +22,15 @@ Customer, product and sales data arrives from two systems (CRM and ERP) with cod
 | Bronze | Source data as loaded | 6 tables, truncate and `COPY` |
 | Silver | Cleaned and standardised data | 6 tables, truncate and `INSERT ... SELECT` |
 | Gold | Analytics-ready model | 2 dimension views, 1 fact view |
-
-## Dashboard
-
-A Tableau dashboard on the Gold layer presents sales, orders and quantity, the sales trend, sales by country and top product subcategories.
-
-![Executive Sales and Customer Analytics dashboard in Tableau](docs/images/tableau-dashboard.jpg)
-
-See [dashboard documentation](docs/dashboard.md) for the connection steps and queries for checking the figures.
+s
 
 ## Architecture
 
+Data architecture: CRM and ERP CSV files through Bronze, Silver and Gold layers to BI tools
+
 ![Data architecture: CRM and ERP CSV files through Bronze, Silver and Gold layers to BI tools](docs/image/data-architecture.png)
 
-In this repository the BI tool used is Tableau; there is no Power BI report.
+
 
 Bronze is loaded by `bronze.load_bronze()`. Details: [architecture](docs/architecture.md) and [data flow](docs/data-flow.md).
 
@@ -118,8 +113,6 @@ Derive each product version's end date from the next version's start date:
 ```sql
 (LEAD(prd_start_dt::DATE) OVER(PARTITION BY prd_key ORDER BY prd_start_dt) - 1) AS prd_end_dt
 ```
-
-The repository does not yet contain business analysis queries. More examples are in [SQL implementation](docs/sql-implementation.md).
 
 ## Skills demonstrated
 
