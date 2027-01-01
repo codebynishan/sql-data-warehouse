@@ -97,23 +97,6 @@ cd sql-data-warehouse
 
 Then follow the [setup guide](docs/setup-guide.md), which covers file paths, execution order, the workaround and verification.
 
-## SQL highlights
-
-Keep one record per customer (from `proc_load_silver.sql`):
-
-```sql
-SELECT *,
-    ROW_NUMBER() OVER(PARTITION BY cst_id ORDER BY cst_create_date DESC) AS DUB
-FROM bronze.crm_cust_info
-WHERE cst_id IS NOT NULL
-```
-
-Derive each product version's end date from the next version's start date:
-
-```sql
-(LEAD(prd_start_dt::DATE) OVER(PARTITION BY prd_key ORDER BY prd_start_dt) - 1) AS prd_end_dt
-```
-
 ## Skills demonstrated
 
 - Layered (medallion) warehouse design with separate schemas
